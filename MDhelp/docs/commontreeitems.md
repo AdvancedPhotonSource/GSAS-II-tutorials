@@ -200,6 +200,9 @@ In sequential refinement mode, two additional controls are shown in the Constrai
 
 Also included when sequential refinement is selected is a menu button labeled "Selected histogram." With this it is possible to look at constraint problems when processing a specific histogram.
 
+In addition, it is also possible to specify Hold constraints for phase parameters that are 
+used in specific histograms (or groups of histograms) in a sequential fit. 
+
 <a name="Restraints"></a>
 ## Restraints
 
@@ -214,6 +217,7 @@ Note that a restraint "pushes" a refinement towards a target value, but does not
 * You can choose to use or not use the restraints in subsequent refinements. Default is to use the restraints.
 * You can change the search range used to find the bonds/angles that meet your criteria for restraint.
 * You can examine the table of restraints and change individual values; grayed out regions cannot be changed. The 'calc' values are determined from the atom positions in your structure, 'obs' values are the target values for the restraint and 'esd' is the uncertainty used to weight the restraint in the refinement (multiplied by the weight factor).
+* Use coordinates from sequential refinement: for sequential refinements, when there is a Sequential results data tree entry, a button labeled **Load from Seq. res.** is displayed at the top of the window. If this button is pressed, you can select a sequential fit and the coordinates from that fit will be loaded into the Atoms table for the current phase and the distances/angles/... will be computed from those coordinates. 
 * Menu **Edit** – has the menu commands listed below. Note that some entries may be grayed out, if not appropriate for your phase or for the selected restraint.
 
     * **Add restraints** - this takes you through a sequence of dialog boxes which ask for the identities of the atoms involved in the restraint and the value to be assigned to the restraint. The esd is given a default value which can be changed after the restraints are created.

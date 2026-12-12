@@ -17,6 +17,7 @@ This window shows the choice of background functions and coefficients to be used
       
       The latter three "interpolate" functions select fixed points with spacing that is equal, inversely equal or equal on a log scale of the x-coordinate. The set of magnitudes at each point then comprise the background variables. All terms are refined when the refine flag is selected. Note that 'chebyschev-1' is a better choice than 'chebyschev'. The latter option is included only for compatibility with older fits. It may be removed someday. 
 
+<a name="DebyeDiffuse"></a>
 ### Debye Diffuse Scattering
 
 * Uses the Debye diffuse scattering equation to compute a multi-peaked broad background function that is commonly seen from amorphous materials. 
@@ -44,8 +45,12 @@ other sample container peaks.
 
   * **Copy** – this copies the background parameters shown to other selected powder histograms. If used, a dialog box (Copy Parameters) will appear showing the list of available powder patterns, you can copy the background parameters to any or all of them; select 'All' to copy them to all patterns. Then select 'OK' to do the copy; 'Cancel' to cancel the operation.
   * **Copy flags** – this copies only the refinement flags shown to other selected powder patterns. If used, a dialog box (Copy Refinement Flags) will appear showing the list of available powder patterns, you can copy the refinement flags to any or all of them; select 'All' to copy them to all patterns. Then select 'OK' to do the copy; 'Cancel' to cancel the operation.
- * **Save** –  saves the background values to a file so the can be used in a different GSAS-II project (`.gpx` file).
- * **Load** – Reads in background values from  a file created with the Save command.  
+ * **Save...** –  saves the background values to a file so the can be used in a different GSAS-II project (`.gpx` file).
+ * **Load...** – Reads in background values from  a file created with the Save command.  
+ * **Plot RDF** – Computes and plots a radial distribution function from the difference
+ plot (obs-calc values). The peaks in that are good values to use for $R_i$ values for the [Debye diffuse scattering background](#DebyeDiffuse).
+ * **Zoom background** – Rescales the vertical axis (intensity range) so that the background curve covers most of the plot range. If pressed again, the plot zooms out a bit. 
+ * **Set plot limits...** – Allows the plot limits to be changed selectively.
 
 #### "**Fixed Points**" Menu Commands 
 
@@ -78,6 +83,7 @@ The "Background" data tree item offers many options that can be used to fit diff
 1. You can place fixed background points on the pattern and then fit background coefficients to fit them. If this is done, it is possible to postpone the Rietveld fitting of the background until the late stages of the fit. This can greatly simply fitting of patterns with messy background intensities and that have poorly fit models. 
 This allows you to concentrate on improving the model. Note that the tutorial [Fitting the Starting Background using Fixed Points](https://advancedphotonsource.github.io/GSAS-II-tutorials/BkgFit/FitBkgTut.htm) shows how this is done. 
 1. You can automatically generate fixed background points across the pattern using the "Compute auto background" button. This creates a smooth spline function that will tend to ignore sharp peaks. Selecting this will open a new window with a number of options. See [Working with auto-background below](#autobackground) for more discussion.
+1. The Zoom button rescales the vertical axis (intensity range) so that the background curve covers most of the plot range. If pressed again, the zoom range is decreased somewhat, which may provide a better view of the background. 
 
 Any modification of the background parameters shown here, including by manual editing of numbers, will be immediately applied to the calculated pattern so you can see its effect.
 

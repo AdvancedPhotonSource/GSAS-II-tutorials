@@ -1376,6 +1376,16 @@ v:shapes="Picture_x0020_35"><![endif]></span></p>
 src="TOF%20combined%20XN%20Rietveld%20refinement%20in%20GSAS_files/image024.gif"
 v:shapes="Picture_x0020_36"><![endif]></span></p>
 
+<p class=MsoNormal>Next select <b style='mso-bidi-font-weight:normal'><span style='font-family:"Calibri",sans-serif;mso-ascii-theme-font:minor-latin;mso-hansi-theme-font:minor-latin'>Instrument Parameters</span></b> from the GSAS-II
+data tree under the PWDR 11BM entry and change the value of <b style='mso-bidi-font-weight:normal'><span style='font-family:"Calibri",sans-serif;mso-ascii-theme-font:minor-latin;mso-hansi-theme-font:minor-latin'>X</span></b> from
+0.173 to <b style='mso-bidi-font-weight:normal'><span style='font-family:"Calibri",sans-serif;mso-ascii-theme-font:minor-latin;mso-hansi-theme-font:minor-latin'>0</span></b>; leave its refine box unchecked. X is a Lorentzian
+broadening term in the peak profile. The value in <b style='mso-bidi-font-weight:normal'><span style='font-family:"Calibri",sans-serif;mso-ascii-theme-font:minor-latin;mso-hansi-theme-font:minor-latin'>11bm_gsas.prm</span></b> comes
+from fits to the calibration materials used at 11-BM, and this Lorentzian
+broadening is likely due to sample broadening in those materials, rather than
+due to the instrument itself. The NAC sample exhibits significantly less sample
+broadening, so it is best to remove this Lorentzian broadening from the
+instrument parameters.</p>
+
 <p class=MsoNormal>Now we’ll import the 1<sup>st</sup> TOF powder pattern; do
 the same <b style='mso-bidi-font-weight:normal'><span style='font-family:"Calibri",sans-serif;
 mso-ascii-theme-font:minor-latin;mso-hansi-theme-font:minor-latin'>Import</span></b>

@@ -19,6 +19,7 @@ graphics window's structure drawing that is marked by crossing , red, green and 
 
 2. **Double-left click a Type column heading**: a dialog box is shown that allows you to select all atoms with that type.
 3. **Double-left click a refine or I/A column heading**: a dialog box will be shown with choices to be applied to every atom in the list.
+4. **Load from Seq. res.** – This button is displayed at the top of the window for sequential refinements when there is a Sequential results data tree entry. If this button is pressed, you can select a sequential fit and the coordinates from that fit will be loaded into the current phase.
 4. **Editing tools** – These are controlled by the mouse (Alt ignored, Shift & Ctrl allow selection of multiple cells but no use is made of them). An individual data item can be cut/pasted anywhere including from/to another document. Bad entries are rejected (yellow background). If any entry is changed, press Enter key or select another atom entry to apply the change.
 
     * **Name** – can change to any text string.

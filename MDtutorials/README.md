@@ -117,12 +117,18 @@ So far this seems to be a very much manual operation, but pandocs can help remov
     without any other changes needed. 
 
 
-Alternate. Use copilot prompt
+# Alternate. Use copilot prompt
 
 "I would like to convert this file to markdown, following the examples in the MDtutorials directory. Create a new directory for the tutorial at that location. 
 Please translate the links to figures to this MD code:
 
 	<BR clear=all><img src="./imgs/menu1.png" align="right" alt="" width="200px;">
+
+    <BR clear=all>
+    <A href="./imgs/image041.png" target="_blank" rel="noopener
+    noreferrer">
+    <img src="./imgs/image041.png" align="right" alt="" width="200px">
+    </A>
 
 Do not change the 200px value in this line, as I will tune it manually for legibility, but move this line to before the paragraph where the figure is referenced from its current location of appearing after the paragraph."
 
