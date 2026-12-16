@@ -1,0 +1,55 @@
+ 
+######################################################################
+data_BaTiO3
+_gsas_GSASII_version  5833
+
+# phase info for BaTiO3 follows
+_pd_phase_name  BaTiO3
+_cell_length_a  3.999
+_cell_length_b  3.999
+_cell_length_c  4.02
+_cell_angle_alpha  90
+_cell_angle_beta   90
+_cell_angle_gamma  90
+_cell_volume  64.288
+_exptl_crystal_density_diffrn  6.0242
+_symmetry_cell_setting  tetragonal
+_space_group_name_H-M_alt  "P 4 m m"
+_space_group_name_Hall  "P 4 -2"
+loop_
+    _space_group_symop_id
+    _space_group_symop_operation_xyz
+     1  x,y,z
+     2  -y,x,z
+     3  -x,-y,z
+     4  y,-x,z
+     5  -x,y,z
+     6  -y,-x,z
+     7  x,-y,z
+     8  y,x,z
+
+# ATOMIC COORDINATES AND DISPLACEMENT PARAMETERS
+loop_ 
+   _atom_site_label
+   _atom_site_type_symbol
+   _atom_site_fract_x
+   _atom_site_fract_y
+   _atom_site_fract_z
+   _atom_site_occupancy
+   _atom_site_adp_type
+   _atom_site_U_iso_or_equiv
+   _atom_site_site_symmetry_multiplicity
+Ba1    Ba2+ 0.00000     0.00000     0.00000     1.0000     Uiso 0.0100     1   
+Ti2    Ti4+ 0.50000     0.50000     0.42000     1.0000     Uiso 0.0100     1   
+O3     O2-  0.50000     0.50000     0.03000     1.0000     Uiso 0.0100     1   
+O4     O2-  0.50000     0.00000     0.58000     1.0000     Uiso 0.0100     2   
+
+loop_  _atom_type_symbol _atom_type_number_in_cell
+  Ba+2    1
+  O-2     3
+  Ti+4    1
+
+# Note that Z affects _cell_formula_sum and _weight
+_cell_formula_units_Z  1
+_chemical_formula_sum  "Ba O3 Ti"
+_chemical_formula_weight  233.23

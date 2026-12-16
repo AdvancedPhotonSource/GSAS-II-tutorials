@@ -1,0 +1,86 @@
+ 
+######################################################################
+data_NIXQAM_P1
+_gsas_GSASII_version  5720
+
+# phase info for NIXQAM P1 follows
+_pd_phase_name  "NIXQAM P1"
+_cell_measurement_temperature  ?
+_cell_length_a  15.161
+_cell_length_b  11.154
+_cell_length_c  4.098
+_cell_angle_alpha  100.46
+_cell_angle_beta   97.46
+_cell_angle_gamma  88.85
+_cell_volume  675.707
+_exptl_crystal_density_diffrn  1.3574
+_symmetry_cell_setting  triclinic
+_symmetry_space_group_name_H-M  "P 1"
+loop_
+    _space_group_symop_id
+    _space_group_symop_operation_xyz
+     1  x,y,z
+
+# ATOMIC COORDINATES AND DISPLACEMENT PARAMETERS
+loop_ 
+   _atom_site_label
+   _atom_site_type_symbol
+   _atom_site_fract_x
+   _atom_site_fract_y
+   _atom_site_fract_z
+   _atom_site_occupancy
+   _atom_site_adp_type
+   _atom_site_U_iso_or_equiv
+   _atom_site_site_symmetry_multiplicity
+O1     O    0.60119     0.04445     0.57181     1.0000     Uiso 0.0500     1   
+O2     O    0.58703     0.23376     0.96837     1.0000     Uiso 0.0500     1   
+O3     O    0.64142     -0.16242    0.48941     1.0000     Uiso 0.0500     1   
+O4     O    0.65449     -0.35282    0.71255     1.0000     Uiso 0.0500     1   
+N1     N    0.68012     0.08875     0.76066     1.0000     Uiso 0.0500     1   
+N2     N    0.66229     0.18866     0.95785     1.0000     Uiso 0.0500     1   
+N3     N    0.56046     -0.20840    0.55233     1.0000     Uiso 0.0500     1   
+N4     N    0.57959     -0.30570    0.66875     1.0000     Uiso 0.0500     1   
+C1     C    0.61873     -0.05899    0.33110     1.0000     Uiso 0.0500     1   
+C2     C    0.73869     0.24778     1.17409     1.0000     Uiso 0.0500     1   
+C3     C    0.72515     0.36215     1.35032     1.0000     Uiso 0.0500     1   
+C4     C    0.79613     0.42087     1.55655     1.0000     Uiso 0.0500     1   
+C5     C    0.87862     0.36556     1.59788     1.0000     Uiso 0.0500     1   
+C6     C    0.88842     0.25057     1.41707     1.0000     Uiso 0.0500     1   
+C7     C    0.81997     0.18973     1.20837     1.0000     Uiso 0.0500     1   
+C8     C    0.50247     -0.36596    0.75061     1.0000     Uiso 0.0500     1   
+C9     C    0.51614     -0.48096    0.82438     1.0000     Uiso 0.0500     1   
+C10    C    0.44542     -0.54092    0.90350     1.0000     Uiso 0.0500     1   
+C11    C    0.36370     -0.48367    0.91113     1.0000     Uiso 0.0500     1   
+C12    C    0.35074     -0.36802    0.84137     1.0000     Uiso 0.0500     1   
+C13    C    0.42198     -0.30791    0.76373     1.0000     Uiso 0.0500     1   
+O5     O    0.10148     0.33767     0.71750     1.0000     Uiso 0.0500     1   
+O6     O    0.08733     0.14662     0.92181     1.0000     Uiso 0.0500     1   
+O7     O    0.14147     0.54471     0.84158     1.0000     Uiso 0.0500     1   
+O8     O    0.15433     0.73393     1.24874     1.0000     Uiso 0.0500     1   
+N5     N    0.18010     0.29186     0.86526     1.0000     Uiso 0.0500     1   
+N6     N    0.16276     0.19376     0.95972     1.0000     Uiso 0.0500     1   
+N7     N    0.07984     0.68750     1.16348     1.0000     Uiso 0.0500     1   
+N8     N    0.06078     0.58929     0.95147     1.0000     Uiso 0.0500     1   
+C14    C    0.11782     0.44096     0.58597     1.0000     Uiso 0.0500     1   
+C15    C    0.23821     0.13425     1.11918     1.0000     Uiso 0.0500     1   
+C16    C    0.22623     0.01919     1.17748     1.0000     Uiso 0.0500     1   
+C17    C    0.29591     -0.04126    1.33346     1.0000     Uiso 0.0500     1   
+C18    C    0.37836     0.01609     1.42327     1.0000     Uiso 0.0500     1   
+C19    C    0.38862     0.13255     1.36525     1.0000     Uiso 0.0500     1   
+C20    C    0.31975     0.19190     1.21104     1.0000     Uiso 0.0500     1   
+C21    C    0.00251     0.74774     1.31214     1.0000     Uiso 0.0500     1   
+C22    C    0.01645     0.86191     1.49604     1.0000     Uiso 0.0500     1   
+C23    C    -0.05507    0.92055     1.63512     1.0000     Uiso 0.0500     1   
+C24    C    -0.13599    0.86483     1.58801     1.0000     Uiso 0.0500     1   
+C25    C    -0.14744    0.74979     1.40105     1.0000     Uiso 0.0500     1   
+C26    C    -0.07864    0.69035     1.26152     1.0000     Uiso 0.0500     1   
+
+loop_  _atom_type_symbol _atom_type_number_in_cell
+  C       26
+  N       8
+  O       8
+
+# Note that Z affects _cell_formula_sum and _weight
+_cell_formula_units_Z  1
+_chemical_formula_sum  "C26 N8 O8"
+_chemical_formula_weight  552.33

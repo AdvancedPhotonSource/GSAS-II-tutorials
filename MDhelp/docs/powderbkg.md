@@ -2,38 +2,53 @@
 <a name="PWDR_Background"></a>
 #  PWDR **Background** sub-data tree item (Powder Diffraction)
 
-This window shows the choice of background functions and coefficients to be used in fitting this powder pattern. There are four types of background contributions available here. These functions are summed, so they can be used together, but use care when introducing too many degrees of freedom into background fitting. Note that as numbers are changed in this window, the background is recomputed, so it is possible to visualize the effect of different values and options. 
+In Rietveld fitting, an essential part of the fit ot each histogram is the model for background intensities. These intensities usually come from scatter from the sample, from the instrument and from ancillary equipment, such as the sample container or a furnace, etc. This window allows choice of background methods the terms used in those methods. 
+
+There are four ways that GSAS-II allows for fitting of background: 
+
+1. refinement of a background function, 
+2. refinement of Debye diffuse scattering equation
+3. introduction of discrete background peaks
+4. subtraction of a measured background histogram
+
+These functions are summed, so they can be used together, but it is unlikely that more than two of these will be used at the same time. use care when introducing too many degrees of freedom into background fitting. 
+
+This window has been designed so that as values are changed here, the background is recomputed and displayed, so it is possible to visualize the effect of different values and options. Backgrounds can be fitted in three different ways. The terms here can be refined as part of a Rietveld fit, or as part of a fit of individual peaks (using the Peak List data tree item), or it is possible for the user to define where the background is expected to be (using fixed background points) and then fit the terms on this window to place the background curve at that location. 
 
 ### Background Function
 
-* The most commonly used option is a continuous empirical background function, with function choices:
+* The most commonly used option is to use one of these functions, which produce
+smoothly-varying curves, where the more terms that are allowed allow more degrees of curvature. The maximum number of coefficients is 36, as selected from the associated drop-down "Number of coeff." menu button. Though if you need many terms, it may be worthwhile to consider using background peaks, Debye diffuse scattering or perhaps 
+measured background subtraction in addition to the background function.
+This uses empirical functions, where there are these choices:
 
 :  * "chebyschev", 
-      * "chebyschev-1", 
-      * "cosine", 
-      * "lin interpolate", 
-      * "inv interpolate",
-      * "log interpolate". 
+   * "chebyschev-1", 
+   * "cosine", 
+   * "lin interpolate", 
+   * "inv interpolate",
+   * "log interpolate". 
       
-      The latter three "interpolate" functions select fixed points with spacing that is equal, inversely equal or equal on a log scale of the x-coordinate. The set of magnitudes at each point then comprise the background variables. All terms are refined when the refine flag is selected. Note that 'chebyschev-1' is a better choice than 'chebyschev'. The latter option is included only for compatibility with older fits. It may be removed someday. 
+      The latter three "interpolate" functions define fixed points across the histogram, with a point spacing that is equal, inversely equal or equal on a log scale of the x-coordinate. The set of intensity values at each point then comprise the background variables. All terms are refined when the refine flag is selected. Note that 'chebyschev-1', which is the default, is a better choice than 'chebyschev'. The former option is included only for compatibility with older fits. It may be removed someday. 
 
 <a name="DebyeDiffuse"></a>
 ### Debye Diffuse Scattering
 
-* Uses the Debye diffuse scattering equation to compute a multi-peaked broad background function that is commonly seen from amorphous materials. 
- It is parameterized using sets of terms $A_i$, $R_i$ & $U_i$ that can be individually selected for refinement, as desired.
- The number of sets of terms to be included, e.g. the allowed values of $i$, is determined by the user. 
+* This uses the Debye diffuse scattering equation to compute a multi-peaked broad background function, such as is commonly seen from amorphous materials.
+It is parameterized using sets of terms $A_i$, $R_i$ and $U_i$ that can be individually selected for refinement, as desired. Up to 20 sets of these terms may be included, as selected from the associated drop-down "Number of terms" menu button, but usually only a few terms are used.
  
-    The Debye diffuse scattering equation,  where $Q = 2\pi/d$, is:
+The Debye diffuse scattering equation,  where $Q = 2\pi/d$, is:
 
     $$ Background = \sum_{i} A_i  \frac{\sin{QR_i}} {QR_i} \exp{(-U_iQ^2)}$$
 
+The [Plot RDF](#PlotRDF) menu command can be useful for determining $R_i$ values, which are not usually refined. The $A_i$ terms are usually refined. Commonly the  $U_i$ terms are refined later, if at all.
 
 ### Background Peaks
 
-* This provides a set of individual background peaks that can be added to the background. 
-These use the pseudo-Voigt profile function as their shapes. Their parameters are "pos" (peak position), "int" (integrated intensity), "sig" (Gaussian width) & "gam" (Lorentzian width). Note that both "sig" and "gam" can be selected for refinement together, but it is most common to fit only one. The default values for sig & gam (=0.10) generate for very sharp peaks. For typical background use, values of 100 to 10,000 for sig are more common. You may want to manually adjust them accordingly to the kind of peak you are trying to fit before trying to refine them. It is common to use these with the 'chebyschev-1' function, where a small number of terms allows the chebyschev-1 to fit a smooth, slowly-varying, function and the background peaks account for broad "lumps" in the pattern, such as what arises from Kapton scattering or with 
-other sample container peaks.
+* This provides a set of individual symmetrical background peaks that can be added to the background. 
+These use the pseudo-Voigt profile function as their shapes. Their parameters are "pos" (peak position), "int" (integrated intensity), "sig" ($\sigma^2$, the Gaussian width) and "gam" ($\Gamma$, Lorentzian width). Note that both "sig" and "gam" can be selected for refinement together, but it is most common to fit only one. The default values for sig & gam (=0.10) generate for very sharp peaks. For typical background use, values of 100 to 10,000 for sig are more common and gam is usually not used. You may want to manually adjust them accordingly to the kind of peak you are trying to fit before trying to refine them. As you change the pos, int, sig and gam values are changed, the background curve is recomputed. Up to 29 peaks may be included, as selected from the associated drop-down "Number of peaks" menu button, but usually only a few terms are used, and commonly only one. 
+
+It is routine to use background peaks with the 'chebyschev-1' function, where a small number of these peaks allows the chebyschev-1 to fit a smooth, slowly-varying, function, as the background peaks can then account for broad "lumps" in the pattern, such as what arises from Kapton scattering or from other furnace/refrigerator/sample container peaks.
 
 ### Measured Background Histogram Subtraction
 
@@ -47,16 +62,20 @@ other sample container peaks.
   * **Copy flags** – this copies only the refinement flags shown to other selected powder patterns. If used, a dialog box (Copy Refinement Flags) will appear showing the list of available powder patterns, you can copy the refinement flags to any or all of them; select 'All' to copy them to all patterns. Then select 'OK' to do the copy; 'Cancel' to cancel the operation.
  * **Save...** –  saves the background values to a file so the can be used in a different GSAS-II project (`.gpx` file).
  * **Load...** – Reads in background values from  a file created with the Save command.  
+<a name="PlotRDF"></a>
  * **Plot RDF** – Computes and plots a radial distribution function from the difference
  plot (obs-calc values). The peaks in that are good values to use for $R_i$ values for the [Debye diffuse scattering background](#DebyeDiffuse).
  * **Zoom background** – Rescales the vertical axis (intensity range) so that the background curve covers most of the plot range. If pressed again, the plot zooms out a bit. 
  * **Set plot limits...** – Allows the plot limits to be changed selectively.
 
-#### "**Fixed Points**" Menu Commands 
+#### "**Fixed Background Points**" Menu Commands 
 
-The first three menu commands select a modes for changing fixed background points; one must be selected; the selected mode will have a checkmark and the mode is also displayed on the plot.
+Often one has a clear idea of approximately where the background curve should be placed in a powder fit, but the refinement does not progress to that in the initial stages. Fixed background points allow you to designate where you want to have the background appear and then background terms can be fit to these points. 
+
+<a name="fixedbackgroundmode"></a>. 
+The first three menu commands select a mode for changing fixed background point locations; one of the three modes is always selected; the selected mode will have a checkmark and the mode is also displayed on the plot.
 In addition to using these menu commands to change the mode, the "k" key can also be used.
-<a name="fixedbackgroundmode"></a>. See the discussion on [fixed background point fitting](#fixedbackground) for more information on this. 
+See the discussion on [fixed background point fitting](#fixedbackground) for more information on this. 
 
 * **Add** – In this mode clicking on the pattern will add a background point to the pattern. 
  * **Move** – In this mode background points can be dragged to new positions.
@@ -67,7 +86,7 @@ The remaining "**Fixed Points**" Menu Commands perform actions:
  * **Clear** –  Deletes all fix background points
   * **Fit Background** – When this is used, the refined terms in the background functions are refined to best fit the fixed background points. 
   Note that the "Fit to fixed bkg" button does the same thing as this menu command, 
-  but is likely more convenient to use.
+  but is usually more convenient to use.
 
 #### Actions:
 
@@ -110,10 +129,9 @@ Specific to this plot are fixed background points. These can be added, deleted a
 ### Working with fixed background points
 
 * The purpose for fixed background points is for interactive 
-fitting of background functions using the "Fit Background" menu command or the equivalent  "Fit to fixed bkg" button. They are only used with this data tree item. 
-
-    Fixed background points are marked on the plot with a large red diamond. 
-They are only seen or are used when the Background data tree item is selected. 
+fitting of background functions using the "Fit Background" menu command or the equivalent  "Fit to fixed bkg" button which fit parameters to those values. 
+Fixed background points are marked on the plot with a large red diamond. 
+They are only seen or are used when the Background data tree item is selected and are only used for the "Fit Background" menu command or the "Fit to fixed bkg" button.
 
     Fixed background points can be placed manually in the locations where you think 
 the background should be placed or these points can be generated with the "Compute auto background" button. Depending on the mode that is selected (see the [Fixed Points menu commands](#fixedbackgroundmode)), points can be added by clicking on the location in the 
