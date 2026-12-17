@@ -4,8 +4,6 @@ title: "Tutorial: Examine Symmetry for a Structure"
 
 <!--- Don't change the HTML version of this file; edit the .md version -->
 
-# Tutorial: Examine Symmetry for a Structure
-
 * Exercise files are found [here](data/index.html)
 
 ## Intro
@@ -126,7 +124,7 @@ $\rm{BaTiO}_3$ structure and neither are checked.
 When Continue is pressed on the window above, there are no more searches to be performed and a summary window below is opened, as is shown below. 
 
 <BR clear=all>
-    <A href="./imgs/BaTiO3_done" target="_blank" rel="noopener
+    <A href="./imgs/BaTiO3_done.jpg" target="_blank" rel="noopener
     noreferrer">
     <img src="./imgs/BaTiO3_done.jpg" style="display: block; margin: 0 auto;" alt="Search summary" width="500px">
     </A>

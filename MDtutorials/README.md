@@ -23,8 +23,6 @@ Start the new tutorial file with content like this:
         ---
         <!--- Don't change the HTML version of this file; edit the .md version -->
         
-        # Tutorial: ...anything you want to put here
-
         [//1]: <> (Comment: optional comment(s) here.)
         
         * Exercise files are found [here](data/index.html)
@@ -55,6 +53,32 @@ Use of the `mkdocs serve` command allows viewing changes every time a file is mo
     cd docs
     ln -s ../CWInstDemo CWInstDemo
     ```
+
+Better, as this allows for the correct use of `./imgs/xyz.jpg` links
+to work properly:
+
+    ```
+    cd docs
+    mkdir symmetryXform
+    cd symmetryXform
+    ls -s ../../symmetryXform/symmetryXform.md .
+    mkdir symmetryXform
+    cd symmetryXform
+    ln -s ../../../symmetryXform/imgs .
+    ```
+
+Note that this creates:
+    ```
+    cd docs
+    ls -lR symmetryXform
+    drwxr-xr-x  3 toby  staff  96 Dec 16 18:05 symmetryXform
+    lrwxr-xr-x  1 toby  staff  36 Dec 16 17:29 symmetryXform.md -> ../../symmetryXform/symmetryXform.md
+
+    symmetryXform/symmetryXform:
+    lrwxr-xr-x  1 toby  staff  27 Dec 16 18:05 imgs -> ../../../symmetryXform/imgs
+    ```
+    
+
 
 2. Modify the `nav:` section of the `mkdocs.yml` file to reference the new tutorial
 
